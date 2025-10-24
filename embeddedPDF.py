@@ -3,8 +3,8 @@ import pikepdf
 pdf = pikepdf.new()
 
 # JavaScript code
-embedded_code = "app.alert('Hello, World!');"
-
+embedded_code = input("Enter JavaScript code: ")
+filename = input("Enter filename: ")
 # JavaScript action dictionary
 js_action = pdf.make_indirect({
     "/S": pikepdf.Name("/JavaScript"),
@@ -15,4 +15,4 @@ js_action = pdf.make_indirect({
 pdf.Root.OpenAction = js_action
 
 # Save result
-pdf.save("hello.pdf")
+pdf.save(f"{filename}.pdf")
